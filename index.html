@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="da">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,6 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
     <div class="container">
         <header>
@@ -20,25 +22,19 @@
         <main>
             <section class="input-section">
                 <label for="cpr-input">CPR-nummer</label>
-                <input 
-                    type="text" 
-                    id="cpr-input" 
-                    placeholder="DDMMÅÅ-XXXX" 
-                    maxlength="11"
-                    autocomplete="off"
-                    inputmode="numeric"
-                >
+                <input type="text" id="cpr-input" placeholder="DDMMÅÅ-XXXX" maxlength="11" autocomplete="off"
+                    inputmode="numeric">
             </section>
 
             <section id="valid-list-section" class="valid-list-section hidden">
                 <h2>Gyldige CPR-numre for denne dato</h2>
                 <div class="columns">
                     <div class="column">
-                        <h3 class="male">Mænd</h3>
+                        <h3 class="male">Mænd <span id="male-count" class="count"></span></h3>
                         <ul id="male-list" class="number-list male"></ul>
                     </div>
                     <div class="column">
-                        <h3 class="female">Kvinder</h3>
+                        <h3 class="female">Kvinder <span id="female-count" class="count"></span></h3>
                         <ul id="female-list" class="number-list female"></ul>
                     </div>
                 </div>
@@ -74,4 +70,5 @@
 
     <script src="script.js"></script>
 </body>
+
 </html>

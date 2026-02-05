@@ -8,22 +8,22 @@
     --bg-secondary: #12121a;
     --bg-card: #1a1a24;
     --bg-input: #1e1e2a;
-    
+
     --text-primary: #f0f0f5;
     --text-secondary: #a0a0b0;
     --text-muted: #6b6b7b;
-    
+
     --accent-blue: #4a9eff;
     --accent-blue-glow: rgba(74, 158, 255, 0.2);
     --male-color: #4a9eff;
     --female-color: #ff6b9d;
-    
+
     --valid-color: #4ade80;
     --invalid-color: #f87171;
-    
+
     --border-color: rgba(255, 255, 255, 0.08);
     --border-focus: rgba(74, 158, 255, 0.5);
-    
+
     /* Spacing */
     --spacing-xs: 0.25rem;
     --spacing-sm: 0.5rem;
@@ -31,12 +31,12 @@
     --spacing-lg: 1.5rem;
     --spacing-xl: 2rem;
     --spacing-2xl: 3rem;
-    
+
     /* Border Radius */
     --radius-sm: 0.5rem;
     --radius-md: 0.75rem;
     --radius-lg: 1rem;
-    
+
     /* Transitions */
     --transition-fast: 150ms ease;
     --transition-base: 250ms ease;
@@ -205,9 +205,15 @@ section h2 {
     color: var(--female-color);
 }
 
+.column h3 .count {
+    font-weight: 400;
+    font-size: 0.75rem;
+    opacity: 0.7;
+}
+
 .number-list {
     list-style: none;
-    font-family: 'Inter', monospace;
+    font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono', 'Droid Sans Mono', 'Source Code Pro', monospace;
     font-size: 0.8125rem;
     max-height: 300px;
     overflow-y: auto;
@@ -304,7 +310,7 @@ footer {
     h1 {
         font-size: 2rem;
     }
-    
+
     #cpr-input {
         font-size: 1.75rem;
         padding: var(--spacing-lg) var(--spacing-xl);
@@ -315,11 +321,11 @@ footer {
     .container {
         padding: var(--spacing-xl);
     }
-    
+
     h1 {
         font-size: 2.25rem;
     }
-    
+
     section {
         padding: var(--spacing-xl);
     }

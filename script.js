@@ -11,11 +11,16 @@
     const validListSection = document.getElementById('valid-list-section');
     const maleList = document.getElementById('male-list');
     const femaleList = document.getElementById('female-list');
+    const maleCount = document.getElementById('male-count');
+    const femaleCount = document.getElementById('female-count');
     const resultSection = document.getElementById('result-section');
     const statusEl = document.getElementById('status');
     const genderEl = document.getElementById('gender');
     const ageYearsEl = document.getElementById('age-years');
     const ageDaysEl = document.getElementById('age-days');
+
+    // Store generated CPRs for filtering
+    let cachedCPRs = { males: [], females: [], datePrefix: '' };
 
     // Modulo 11 weights
     const WEIGHTS = [4, 3, 2, 7, 6, 5, 4, 3, 2, 1];
@@ -233,10 +238,11 @@
     }
 
     /**
-     * Display valid CPR list
-     * @param {string} datePrefix
+     * Display valid CPR list with optional filtering
+     * @param {string} datePrefix - First 6 digits (DDMMYY)
+     * @param {string} serialPrefix - Optional prefix of the serial number to filter by
      */
-    function showValidList(datePrefix) {
+    function showValidList(datePrefix, serialPrefix = '') {
         const day = parseInt(datePrefix.substring(0, 2), 10);
         const month = parseInt(datePrefix.substring(2, 4), 10);
         const year2 = parseInt(datePrefix.substring(4, 6), 10);
@@ -258,8 +264,31 @@
             return;
         }
 
-        const { males, females } = generateValidCPRs(datePrefix);
+        // Regenerate CPRs only if date changed
+        if (cachedCPRs.datePrefix !== datePrefix) {
+            const generated = generateValidCPRs(datePrefix);
+            cachedCPRs = { ...generated, datePrefix };
+        }
 
+        // Filter by serial prefix if provided
+        let males = cachedCPRs.males;
+        let females = cachedCPRs.females;
+
+        if (serialPrefix) {
+            const filterFn = num => {
+                // num format: DDMMYY-XXXX, we need to match XXXX prefix
+                const serial = num.split('-')[1];
+                return serial.startsWith(serialPrefix);
+            };
+            males = males.filter(filterFn);
+            females = females.filter(filterFn);
+        }
+
+        // Update counts
+        maleCount.textContent = `(${males.length})`;
+        femaleCount.textContent = `(${females.length})`;
+
+        // Clear and populate lists
         maleList.innerHTML = '';
         femaleList.innerHTML = '';
 
@@ -294,9 +323,11 @@
 
         const digits = formatted.replace(/\D/g, '');
 
-        // If we have exactly 6 digits, show valid list
+        // If we have at least 6 digits, show valid list with filtering
         if (digits.length >= 6) {
-            showValidList(digits.substring(0, 6));
+            const datePrefix = digits.substring(0, 6);
+            const serialPrefix = digits.length > 6 ? digits.substring(6) : '';
+            showValidList(datePrefix, serialPrefix);
         } else {
             hideValidList();
         }
