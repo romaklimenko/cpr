@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Valider dit danske CPR-nummer og se gyldige numre for din fødselsdato">
+    <title>CPR-nummer Validator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CPR-nummer Validator</h1>
+            <p class="subtitle">Indtast dit CPR-nummer for at validere det</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <label for="cpr-input">CPR-nummer</label>
+                <input 
+                    type="text" 
+                    id="cpr-input" 
+                    placeholder="DDMMÅÅ-XXXX" 
+                    maxlength="11"
+                    autocomplete="off"
+                    inputmode="numeric"
+                >
+            </section>
+
+            <section id="valid-list-section" class="valid-list-section hidden">
+                <h2>Gyldige CPR-numre for denne dato</h2>
+                <div class="columns">
+                    <div class="column">
+                        <h3 class="male">Mænd</h3>
+                        <ul id="male-list" class="number-list male"></ul>
+                    </div>
+                    <div class="column">
+                        <h3 class="female">Kvinder</h3>
+                        <ul id="female-list" class="number-list female"></ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="result-section" class="result-section hidden">
+                <h2>Resultat</h2>
+                <div id="validation-result" class="result-card">
+                    <div class="result-row">
+                        <span class="label">Status:</span>
+                        <span id="status" class="value"></span>
+                    </div>
+                    <div class="result-row">
+                        <span class="label">Køn:</span>
+                        <span id="gender" class="value"></span>
+                    </div>
+                    <div class="result-row">
+                        <span class="label">Alder:</span>
+                        <span id="age-years" class="value"></span>
+                    </div>
+                    <div class="result-row">
+                        <span class="label">Alder i dage:</span>
+                        <span id="age-days" class="value"></span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Dette værktøj er kun til uddannelsesmæssige formål</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
