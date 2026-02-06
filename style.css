@@ -81,9 +81,10 @@ body::before {
     max-width: 600px;
     margin: 0 auto;
     padding: var(--spacing-lg);
-    min-height: 100vh;
+    height: 100vh;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
 }
 
 /* Header */
@@ -115,6 +116,8 @@ main {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-xl);
+    min-height: 0;
+    overflow: hidden;
 }
 
 /* Input Section */
@@ -181,12 +184,27 @@ section h2 {
 /* Valid List Section */
 .valid-list-section {
     background: var(--bg-secondary);
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
 }
 
 .columns {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--spacing-md);
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
 }
 
 .column h3 {
@@ -215,7 +233,8 @@ section h2 {
     list-style: none;
     font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono', 'Droid Sans Mono', 'Source Code Pro', monospace;
     font-size: 0.8125rem;
-    max-height: 300px;
+    flex: 1;
+    min-height: 0;
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: var(--border-color) transparent;
